@@ -1,0 +1,12 @@
+[Unit]
+Description=Hirono Oldbook wallpaper rotation
+After=graphical-session.target
+
+[Service]
+Type=simple
+ExecStart=%h/.config/omarchy/themes/hirono-oldbook/scripts/hirono-wallpaper dynamic
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

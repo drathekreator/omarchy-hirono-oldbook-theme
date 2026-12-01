@@ -1,0 +1,42 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+THEME_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/omarchy/themes/hirono-oldbook"
+USER_DIR="${XDG_CONFIG_HOME:-$HOME/.config}/omarchy/backgrounds/hirono-oldbook"
+INTERVAL="${HIRONO_WALLPAPER_INTERVAL:-900}"
+
+images() {
+  find "$THEME_DIR/backgrounds" "$USER_DIR" -type f \
+    \( -iname '*.jpg' -o -iname '*.jpeg' -o -iname '*.png' -o -iname '*.webp' -o -iname '*.gif' \) \
+    2>/dev/null | sort -u
+}
+
+case "${1:-dynamic}" in
+  dynamic)
+    while true; do
+      mapfile -t files < <(images)
+      ((${#files[@]})) || { sleep "$INTERVAL"; continue; }
+      omarchy theme bg set "${files[RANDOM % ${#files[@]}]}"
+      sleep "$INTERVAL"
+    done
+    ;;
+  static)
+    file="${2:-}"
+    [[ -f "$file" ]] || { printf 'Usage: %s static /path/to/image\n' "$0" >&2; exit 2; }
+    omarchy theme bg set "$file"
+    ;;
+  next)
+    omarchy theme bg next
+    ;;
+  menu)
+    file="$(omarchy-theme-bg-switcher)"
+    [[ -n "$file" ]] && omarchy theme bg set "$file"
+    ;;
+  stop)
+    systemctl --user disable --now omarchy-hirono-wallpaper.service
+    ;;
+  *)
+    printf 'Usage: %s {dynamic|static PATH|next|menu|stop}\n' "$0" >&2
+    exit 2
+    ;;
+esac

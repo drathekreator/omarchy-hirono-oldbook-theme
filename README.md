@@ -50,6 +50,57 @@ separate from this repository, so users can freely build their own rotation.
 - 16:9 theme preview
 - No scripts or application-specific config required
 
+## Wallpaper modes
+
+Default mode is static: Omarchy keeps the selected background.
+
+Dynamic rotation every 15 minutes is optional:
+
+```sh
+mkdir -p ~/.config/systemd/user ~/.config/omarchy/themes/hirono-oldbook
+cp systemd/omarchy-hirono-wallpaper.service ~/.config/systemd/user/
+cp scripts/hirono-wallpaper ~/.config/omarchy/themes/hirono-oldbook/
+chmod +x ~/.config/omarchy/themes/hirono-oldbook/hirono-wallpaper
+systemctl --user daemon-reload
+systemctl --user enable --now omarchy-hirono-wallpaper.service
+```
+
+Shortcuts and commands:
+
+```sh
+# Dynamic rotation: random image every 15 minutes
+~/.config/omarchy/themes/hirono-oldbook/hirono-wallpaper dynamic
+
+# Change interval persistently; add this under [Service] with desired seconds
+systemctl --user edit omarchy-hirono-wallpaper.service
+# Environment=HIRONO_WALLPAPER_INTERVAL=300
+systemctl --user daemon-reload
+systemctl --user restart omarchy-hirono-wallpaper.service
+
+# Static wallpaper
+~/.config/omarchy/themes/hirono-oldbook/hirono-wallpaper static /path/to/image.jpg
+
+# Next wallpaper
+~/.config/omarchy/themes/hirono-oldbook/hirono-wallpaper next
+
+# Choose wallpaper through Omarchy menu
+~/.config/omarchy/themes/hirono-oldbook/hirono-wallpaper menu
+# Or use Omarchy menu: Super + Alt + Space → Background
+
+# Stop dynamic rotation; selected wallpaper remains visible
+~/.config/omarchy/themes/hirono-oldbook/hirono-wallpaper stop
+```
+
+Dynamic mode scans both `backgrounds/` in this repo and:
+
+```text
+~/.config/omarchy/backgrounds/hirono-oldbook/
+```
+
+Add, remove, or replace supported image files there. Do not run this service
+alongside another wallpaper rotator such as `auto-wall`; one rotator must own
+wallpaper changes.
+
 ## Font
 
 Hiruko Black Alternate is optional and not required by this theme. Install it
