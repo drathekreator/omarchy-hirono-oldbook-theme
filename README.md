@@ -48,7 +48,30 @@ separate from this repository, so users can freely build their own rotation.
 - Old-book brown accent and warm sepia palette
 - Three Hirono-inspired wallpapers
 - 16:9 theme preview
-- No scripts or application-specific config required
+- Quickshell shell skin via `shell.toml`
+- No custom QML fork; stays compatible with Omarchy shell updates
+
+Omarchy's Quickshell loads `shell.toml` for bar, popup, menu, notification,
+launcher, lock-screen, control, spacing, and typography surfaces. It does not
+start a second shell or replace Omarchy's built-in Quickshell.
+
+The repository intentionally uses the supported theme layer instead of copying
+Quickshell source. This keeps Hirono styling intact when Omarchy updates its
+shell implementation.
+
+To apply Quickshell styling after installation:
+
+```sh
+omarchy theme set hirono-oldbook
+omarchy restart shell
+```
+
+The font family is selected separately with `omarchy font set Hiruko`; the
+Quickshell theme uses Omarchy's active font binding.
+
+Automated wallpaper rotation is separate from Quickshell. Keep only one
+wallpaper owner active: either Omarchy/Quickshell background handling, or the
+optional Hirono systemd rotator described below.
 
 ## Wallpaper modes
 

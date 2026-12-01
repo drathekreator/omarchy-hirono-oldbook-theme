@@ -1,0 +1,128 @@
+# Hirono Oldbook Quickshell skin.
+# Omarchy's Quickshell loads this file when theme is applied.
+
+[bar]
+background = "#211914"
+background-alpha = 0.96
+text = "#f1dfc2"
+active = "#b85c52"
+scale-with-font = true
+size-horizontal = 28
+size-vertical = 30
+
+[hyprland]
+active-border = "#9a6a45"
+active-border-foreground = "#f1dfc2"
+
+[controls]
+normal-color = "#d8c7ad"
+normal-fill-alpha = 0.04
+normal-border = "#9a6a45"
+normal-border-width = 1
+normal-border-alpha = 0.45
+hover-cursor-color = "#f1dfc2"
+hover-cursor-fill-alpha = 0.10
+hover-cursor-border = "#c49a6c"
+hover-cursor-border-width = 1
+hover-cursor-border-alpha = 0.55
+focus-color = "#f1dfc2"
+focus-fill-alpha = 0.10
+focus-border = "#9a6a45"
+focus-border-width = 1
+focus-border-alpha = 0.70
+selected-color = "#f1dfc2"
+selected-fill-alpha = 0.18
+selected-border = "#9a6a45"
+selected-border-width = 1
+selected-border-alpha = 1.0
+pressed-fill-alpha = 0.24
+selection-fill-alpha = 0.35
+
+[spacing]
+scale = 1.0
+scale-with-font = true
+
+[font]
+base-size = 12
+
+[popups]
+background = "#211914"
+background-alpha = 0.98
+text = "#f1dfc2"
+border = "hyprland.active-border"
+border-alpha = 1.0
+
+[tooltip]
+background = "#2b211c"
+background-alpha = 0.98
+text = "#f1dfc2"
+border = "hyprland.active-border-foreground"
+border-alpha = 1.0
+
+[notifications]
+background = "#211914"
+background-alpha = 0.98
+text = "#f1dfc2"
+border = "hyprland.active-border"
+border-alpha = 1.0
+countdown = "#9a6a45"
+
+[launcher]
+background = "#211914"
+background-alpha = 0.98
+text = "#f1dfc2"
+border = "hyprland.active-border-foreground"
+border-alpha = 1.0
+scrim = "#17110e"
+scrim-alpha = 0.55
+selected-background = "#d8c7ad"
+selected-background-alpha = 0.12
+selected-text = "#9a6a45"
+selected-border = "hyprland.active-border-foreground"
+selected-border-alpha = 0.35
+
+[menu]
+background = "#211914"
+background-alpha = 0.98
+text = "#f1dfc2"
+border = "hyprland.active-border-foreground"
+border-alpha = 1.0
+scrim = "#17110e"
+scrim-alpha = 0.55
+selected-background = "#d8c7ad"
+selected-background-alpha = 0.12
+selected-text = "#9a6a45"
+selected-border = "hyprland.active-border-foreground"
+selected-border-alpha = 0.35
+
+[polkit]
+background = "#211914"
+background-alpha = 1.0
+text = "#f1dfc2"
+text-error = "#b85c52"
+border = "hyprland.active-border"
+border-error = "#b85c52"
+border-alpha = 1.0
+scrim = "#17110e"
+scrim-alpha = 0.55
+accent = "#9a6a45"
+
+[lock]
+background = "#211914"
+background-alpha = 0.85
+text = "#f1dfc2"
+placeholder = "#8f7663"
+text-error = "#b85c52"
+border = "hyprland.active-border"
+border-active = "hyprland.active-border"
+border-error = "#b85c52"
+border-alpha = 1.0
+selection = "#9a6a45"
+selection-alpha = 0.45
+
+[image-picker]
+text = "#f1dfc2"
+selected-border = "#9a6a45"
+selected-border-alpha = 1.0
+unselected-border = "#d8c7ad"
+unselected-border-alpha = 0.28
