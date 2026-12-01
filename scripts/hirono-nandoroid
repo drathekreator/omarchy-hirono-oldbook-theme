@@ -1,0 +1,18 @@
+#!/usr/bin/env bash
+set -euo pipefail
+name=hirono
+src="${1:-$PWD/nandoroid}"
+dst="$HOME/.config/quickshell/$name"
+case "${2:-install}" in
+  install)
+    command -v quickshell >/dev/null || { echo 'quickshell missing'; exit 1; }
+    mkdir -p "$HOME/.config/quickshell" "$HOME/.config/matugen/themes"
+    rm -rf "$dst"
+    cp -a "$src/nandoroid" "$dst"
+    cp "$src/hirono_oldbook.json" "$HOME/.config/matugen/themes/hirono_oldbook.json"
+    printf 'Installed Nandoroid Hirono files at %s\n' "$dst"
+    printf 'Run: quickshell -c %s\n' "$name"
+    ;;
+  remove) rm -rf "$dst" "$HOME/.config/matugen/themes/hirono_oldbook.json"; printf 'Removed Nandoroid Hirono files\n' ;;
+  *) echo "usage: $0 [source-dir] {install|remove}" >&2; exit 2;;
+esac
