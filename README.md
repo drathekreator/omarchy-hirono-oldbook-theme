@@ -112,7 +112,15 @@ omarchy font set Hiruko
 
 Only redistribute the font with its license and original source information.
 
-## License
+## Wallpaper source and license
 
-Theme files use MIT. Wallpaper rights remain with their respective copyright
-holders; verify permission before redistributing or adding new images.
+Included wallpaper backgrounds were sourced from Pinterest for personal
+customization and theme development. Pinterest is a discovery platform, not the
+copyright owner. Rights remain with each original creator or copyright holder.
+
+Before redistributing this repository publicly, verify each image's original
+source and permission. Replace or remove any image without redistribution
+permission. User-added wallpapers are the user's responsibility.
+
+Theme code, scripts, and configuration use MIT. This license does not cover
+wallpaper images or third-party artwork.
